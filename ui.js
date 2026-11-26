@@ -421,9 +421,8 @@
   });
 
   const KATEGORIEN = [
-    { id: 'mix', titel: 'Bunt gemischt', text: 'Wissen, Fragen und Aufgaben im Wechsel', bild: 'cat-mix', ziel: ['runde', { typ: 'mix' }] },
-    { id: 'wissen', titel: 'Wissen', text: 'Gemeinsam rätseln, ganz ohne richtig oder falsch', bild: 'cat-wissen', ziel: ['runde', { typ: 'wissen' }] },
-    { id: 'fragen', titel: 'Persönliche Fragen', text: 'Erzählen, zuhören, nachfragen', bild: 'cat-fragen', ziel: ['runde', { typ: 'fragen' }] },
+    { id: 'mix', titel: 'Bunt gemischt', text: 'Fragen und Aufgaben, ab und zu eine Wissensfrage', bild: 'cat-mix', ziel: ['runde', { typ: 'mix' }] },
+    { id: 'fragen', titel: 'Persönliche Fragen', text: 'Ehrliche, lustige und peinliche Fragen über euch', bild: 'cat-fragen', ziel: ['runde', { typ: 'fragen' }] },
     { id: 'aufgaben', titel: 'Aufgaben', text: 'Kleine Dinge zum Tun, manche mit Timer', bild: 'cat-aufgaben', ziel: ['runde', { typ: 'aufgaben' }] },
     { id: 'minispiele', titel: 'Minispiele', text: 'Acht ruhige Übungen für zwei', bild: 'cat-minispiele', ziel: ['minispiele'] },
     { id: 'stirnraten', titel: 'Stirnraten', text: 'Handy an die Stirn und raten, was draufsteht', bild: 'cat-stirnraten', ziel: ['stirnraten'] },
@@ -528,8 +527,9 @@
         ctx.aktionen.replaceChildren(knopf('Weiter', ctx.weiter, null, { 'data-aktion': 'weiter' }));
       }
 
-      return [h('div', { class: 'card' },
-        h('span', { class: 'card__kicker' }, karte.kategorie || 'Wissen'),
+      return [h('div', { class: 'card card--spezial' },
+        h('span', { class: 'card__kicker' }, 'Spezialfrage'),
+        h('p', { class: 'card__titel' }, 'Testen wir dein Allgemeinwissen!'),
         h('p', { class: 'card__text' }, karte.frage)),
       hinweis, liste, info];
     },
@@ -563,11 +563,11 @@
     const typ = RUNDEN[params.typ] ? params.typ : 'mix';
     const def = RUNDEN[typ];
     const laenge = Game.RUNDENLAENGE;
-    const folge = typ === 'mix' ? Game.mixFolge(laenge) : null;
+    const folge = Game.rundenFolge(typ, laenge);
     let index = 0;
 
     function karteZeigen() {
-      const art = folge ? folge[index] : typ;
+      const art = folge[index];
       const karte = art ? Game.ziehen(art) : null;
       if (!karte) { leer(); return; }
       aufraeumen();

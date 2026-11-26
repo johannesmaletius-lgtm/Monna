@@ -134,12 +134,32 @@
     return karte ? Object.assign({ typ: quelle }, karte) : null;
   }
 
-  /** Reihenfolge der Kartenarten für „Bunt gemischt“: ausgewogen, aber nicht starr. */
-  function mixFolge(laenge) {
-    const arten = ['wissen', 'fragen', 'aufgaben'].filter(a => QUELLEN[a]().length);
-    let folge = [];
-    while (arten.length && folge.length < laenge) folge = folge.concat(mischen(arten));
-    return folge.slice(0, laenge);
+  /** Anteil der Aufgaben in „Bunt gemischt“; der Rest sind persönliche Fragen. */
+  const MIX_AUFGABEN = 0.3;
+
+  /**
+   * Wissensfragen sind die Ausnahme: Pro Runde kommt höchstens eine, als
+   * Spezialkarte „Testen wir dein Allgemeinwissen“ – und auch nur mit dieser
+   * Wahrscheinlichkeit. Nie als erste oder zweite Karte.
+   */
+  const WISSEN_CHANCE = { mix: 0.5, fragen: 0.3 };
+
+  /** Reihenfolge der Kartenarten einer Runde. */
+  function rundenFolge(typ, laenge) {
+    let folge;
+    if (typ === 'mix') {
+      const aufgaben = QUELLEN.aufgaben().length ? Math.round(laenge * MIX_AUFGABEN) : 0;
+      const fragen = QUELLEN.fragen().length ? laenge - aufgaben : 0;
+      folge = mischen(Array(fragen).fill('fragen').concat(Array(aufgaben).fill('aufgaben')));
+      while (folge.length < laenge) folge.push(aufgaben ? 'aufgaben' : 'fragen');
+    } else {
+      folge = Array(laenge).fill(typ);
+    }
+    const chance = WISSEN_CHANCE[typ] || 0;
+    if (laenge > 2 && QUELLEN.wissen().length && Math.random() < chance) {
+      folge[2 + Math.floor(Math.random() * (laenge - 2))] = 'wissen';
+    }
+    return folge;
   }
 
   /** Die vier Antworten einer Wissenskarte in zufälliger Reihenfolge. */
@@ -214,7 +234,7 @@
   global.Monna.Game = {
     MODI, INTENSITAETEN, RUNDENLAENGE, QUELLEN,
     zustand, daten,
-    Stapel, mischen, ziehen, mixFolge, antworten,
+    Stapel, mischen, ziehen, rundenFolge, antworten,
     passt, passtModus, filtern,
     name, dran, andere, wechseln, einsetzen, bereit,
     setModus, setIntensitaet, setNamen, einstellungenLaden, speichern, laden,
