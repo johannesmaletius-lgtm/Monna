@@ -138,7 +138,11 @@
     const liste = karten || (QUELLEN[quelle] ? QUELLEN[quelle]() : []);
     if (!stapel[quelle]) stapel[quelle] = new Stapel();
     const karte = stapel[quelle].ziehen(liste, signatur());
-    return karte ? Object.assign({ typ: quelle }, karte) : null;
+    if (!karte) return null;
+    const kopie = Object.assign({ typ: quelle }, karte);
+    // Karten für zwei haben für größere Party-Runden einen eigenen Text.
+    if (karte.party && party() && anzahl() > 2) kopie.text = karte.party;
+    return kopie;
   }
 
   /** Reihenfolge der Kartenarten für „Bunt gemischt“: ausgewogen, aber nicht starr. */

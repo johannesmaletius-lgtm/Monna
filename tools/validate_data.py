@@ -69,7 +69,7 @@ def pruefe_liste(datei, liste, pflicht, pruefer=None, schluessel="id"):
             melde(datei, wo, f"modus '{eintrag['modus']}' ist nicht erlaubt ({', '.join(sorted(MODI))})")
         if "intensitaet" in eintrag and eintrag["intensitaet"] not in INTENSITAETEN:
             melde(datei, wo, "intensitaet muss 1, 2 oder 3 sein")
-        for feld in ("text", "frage"):
+        for feld in ("text", "frage", "party"):
             for p in re.findall(r"\{[^}]*\}", str(eintrag.get(feld, ""))):
                 if p not in PLATZHALTER:
                     melde(datei, wo, f"unbekannter Platzhalter {p}")

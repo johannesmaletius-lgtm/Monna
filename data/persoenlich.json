@@ -1,5 +1,5 @@
 {
-  "hinweis": "Platzhalter im Text: {dran} = Person, die an der Reihe ist; {andere} = die andere Person.",
+  "hinweis": "Platzhalter im Text: {dran} = Person, die an der Reihe ist; {andere} = die andere Person. party = optionaler Text für den Party-Modus (Runde mit 3–6 Personen).",
   "karten": [
     {
       "id": "p001",
@@ -601,14 +601,16 @@
       "thema": "Freundschaft",
       "modus": "friends",
       "intensitaet": 1,
-      "text": "Welche gemeinsame Erinnerung bringt dich heute noch zum Lachen?"
+      "text": "Welche gemeinsame Erinnerung bringt dich heute noch zum Lachen?",
+      "party": "Welche gemeinsame Erinnerung mit {andere} bringt dich heute noch zum Lachen?"
     },
     {
       "id": "p087",
       "thema": "Freundschaft",
       "modus": "friends",
       "intensitaet": 1,
-      "text": "Was solltet ihr unbedingt einmal zusammen unternehmen?"
+      "text": "Was solltet ihr unbedingt einmal zusammen unternehmen?",
+      "party": "Was solltest du unbedingt einmal mit {andere} zusammen unternehmen?"
     },
     {
       "id": "p088",
@@ -629,7 +631,8 @@
       "thema": "Freundschaft",
       "modus": "friends",
       "intensitaet": 1,
-      "text": "Welches Lied oder welcher Film ist „euer Ding“?"
+      "text": "Welches Lied oder welcher Film ist „euer Ding“?",
+      "party": "Welches Lied oder welcher Film verbindet dich mit {andere}?"
     },
     {
       "id": "p091",
@@ -643,21 +646,24 @@
       "thema": "Freundschaft",
       "modus": "friends",
       "intensitaet": 1,
-      "text": "Was habt ihr gemeinsam, das kaum jemand weiß?"
+      "text": "Was habt ihr gemeinsam, das kaum jemand weiß?",
+      "party": "Was hast du mit {andere} gemeinsam, das kaum jemand weiß?"
     },
     {
       "id": "p093",
       "thema": "Freundschaft",
       "modus": "friends",
       "intensitaet": 2,
-      "text": "Wann hast du gemerkt, dass aus euch echte Freunde geworden sind?"
+      "text": "Wann hast du gemerkt, dass aus euch echte Freunde geworden sind?",
+      "party": "Wann hast du gemerkt, dass du mit jemandem aus dieser Runde echt befreundet bist?"
     },
     {
       "id": "p094",
       "thema": "Freundschaft",
       "modus": "friends",
       "intensitaet": 2,
-      "text": "Was schätzt du an eurer Freundschaft am meisten?"
+      "text": "Was schätzt du an eurer Freundschaft am meisten?",
+      "party": "Was schätzt du an deiner Freundschaft mit {andere} am meisten?"
     },
     {
       "id": "p095",
@@ -692,7 +698,8 @@
       "thema": "Freundschaft",
       "modus": "friends",
       "intensitaet": 2,
-      "text": "Was wünschst du dir für eure Freundschaft in den nächsten Jahren?"
+      "text": "Was wünschst du dir für eure Freundschaft in den nächsten Jahren?",
+      "party": "Was wünschst du dir für diese Runde in den nächsten Jahren?"
     },
     {
       "id": "p100",
@@ -720,7 +727,8 @@
       "thema": "Freundschaft",
       "modus": "friends",
       "intensitaet": 3,
-      "text": "Gab es einen Moment, in dem du Angst hattest, dass ihr euch verliert?"
+      "text": "Gab es einen Moment, in dem du Angst hattest, dass ihr euch verliert?",
+      "party": "Gab es einen Moment, in dem du Angst hattest, eine Freundschaft aus dieser Runde zu verlieren?"
     },
     {
       "id": "p104",

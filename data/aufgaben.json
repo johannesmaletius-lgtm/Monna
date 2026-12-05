@@ -1,11 +1,12 @@
 {
-  "hinweis": "dauer = Timer in Sekunden (optional). Platzhalter im Text: {dran}, {andere}.",
+  "hinweis": "dauer = Timer in Sekunden (optional). Platzhalter im Text: {dran}, {andere}. party = optionaler Text für den Party-Modus (Runde mit 3–6 Personen).",
   "karten": [
     {
       "id": "a001",
       "modus": "beide",
       "intensitaet": 1,
       "text": "Schaut euch 60 Sekunden lang in die Augen, ohne zu sprechen. Lächeln ist erlaubt.",
+      "party": "Schau {andere} 60 Sekunden lang in die Augen, ohne zu sprechen. Lächeln ist erlaubt.",
       "dauer": 60
     },
     {
@@ -31,7 +32,8 @@
       "id": "a005",
       "modus": "beide",
       "intensitaet": 1,
-      "text": "Summe eine Melodie. {andere} errät das Lied – oder ihr summt einfach gemeinsam weiter."
+      "text": "Summe eine Melodie. {andere} errät das Lied – oder ihr summt einfach gemeinsam weiter.",
+      "party": "Summe eine Melodie. Alle raten das Lied – oder ihr summt einfach gemeinsam weiter."
     },
     {
       "id": "a006",
@@ -44,6 +46,7 @@
       "modus": "beide",
       "intensitaet": 1,
       "text": "Schließt beide die Augen und lauscht 30 Sekunden lang. Erzählt euch danach, was ihr gehört habt.",
+      "party": "Schließt alle die Augen und lauscht 30 Sekunden lang. Erzählt euch danach reihum, was ihr gehört habt.",
       "dauer": 30
     },
     {
@@ -69,7 +72,8 @@
       "id": "a011",
       "modus": "beide",
       "intensitaet": 1,
-      "text": "Macht gemeinsam ein Foto, das zu diesem Moment passt."
+      "text": "Macht gemeinsam ein Foto, das zu diesem Moment passt.",
+      "party": "Macht ein Gruppenfoto, das zu diesem Moment passt."
     },
     {
       "id": "a012",
@@ -82,6 +86,7 @@
       "modus": "beide",
       "intensitaet": 1,
       "text": "Streckt und dehnt euch 45 Sekunden lang gemeinsam – so, wie es gerade guttut.",
+      "party": "Streckt und dehnt euch alle 45 Sekunden lang – so, wie es gerade guttut.",
       "dauer": 45
     },
     {
@@ -100,13 +105,15 @@
       "id": "a016",
       "modus": "beide",
       "intensitaet": 1,
-      "text": "Holt euch euer Lieblingsgetränk oder ein Glas Wasser und stoßt auf etwas Kleines an."
+      "text": "Holt euch euer Lieblingsgetränk oder ein Glas Wasser und stoßt auf etwas Kleines an.",
+      "party": "Holt euch alle euer Lieblingsgetränk oder ein Glas Wasser. {dran} sagt, worauf ihr anstoßt."
     },
     {
       "id": "a017",
       "modus": "beide",
       "intensitaet": 1,
       "text": "Erzählt abwechselnd, Satz für Satz, eine erfundene Geschichte. Du beginnst mit: „Es war einmal …“",
+      "party": "Erzählt reihum, Satz für Satz, eine erfundene Geschichte. Du beginnst mit: „Es war einmal …“",
       "dauer": 60
     },
     {
@@ -176,19 +183,22 @@
       "modus": "beide",
       "intensitaet": 2,
       "text": "Schweigt 60 Sekunden gemeinsam. Danach sagt jede Person ein Wort dazu, wie es war.",
+      "party": "Schweigt 60 Sekunden alle zusammen. Danach sagt jede Person ein Wort dazu, wie es war.",
       "dauer": 60
     },
     {
       "id": "a029",
       "modus": "beide",
       "intensitaet": 2,
-      "text": "Plant gemeinsam eine Kleinigkeit für die nächsten sieben Tage und legt gleich den Tag fest."
+      "text": "Plant gemeinsam eine Kleinigkeit für die nächsten sieben Tage und legt gleich den Tag fest.",
+      "party": "Plant mit der ganzen Runde eine Kleinigkeit für die nächsten Wochen und legt gleich den Tag fest."
     },
     {
       "id": "a030",
       "modus": "beide",
       "intensitaet": 2,
-      "text": "Sag {andere}, was du dir von eurer gemeinsamen Zeit heute wünschst."
+      "text": "Sag {andere}, was du dir von eurer gemeinsamen Zeit heute wünschst.",
+      "party": "Sag der Runde, was du dir von eurem gemeinsamen Abend heute wünschst."
     },
     {
       "id": "a031",
@@ -320,25 +330,29 @@
       "id": "a051",
       "modus": "friends",
       "intensitaet": 1,
-      "text": "Erzähl die Geschichte, wie ihr euch kennengelernt habt – so, als würdest du sie einem Fremden erzählen."
+      "text": "Erzähl die Geschichte, wie ihr euch kennengelernt habt – so, als würdest du sie einem Fremden erzählen.",
+      "party": "Erzähl die Geschichte, wie du {andere} kennengelernt hast – so, als würdest du sie einem Fremden erzählen."
     },
     {
       "id": "a052",
       "modus": "friends",
       "intensitaet": 1,
-      "text": "Erfindet einen geheimen Handschlag. Ihr habt so viel Zeit, wie ihr braucht."
+      "text": "Erfindet einen geheimen Handschlag. Ihr habt so viel Zeit, wie ihr braucht.",
+      "party": "Erfinde mit {andere} einen geheimen Handschlag. Die anderen schauen zu."
     },
     {
       "id": "a053",
       "modus": "friends",
       "intensitaet": 1,
-      "text": "Mach ein Selfie von euch beiden, über das ihr in zehn Jahren schmunzeln werdet."
+      "text": "Mach ein Selfie von euch beiden, über das ihr in zehn Jahren schmunzeln werdet.",
+      "party": "Macht ein Selfie mit der ganzen Runde, über das ihr in zehn Jahren schmunzeln werdet."
     },
     {
       "id": "a054",
       "modus": "friends",
       "intensitaet": 1,
       "text": "Pantomime: Stell 60 Sekunden lang einen gemeinsamen Moment dar. {andere} rät.",
+      "party": "Pantomime: Stell 60 Sekunden lang einen Moment dar, den du mit jemandem aus der Runde erlebt hast. Alle raten.",
       "dauer": 60
     },
     {
@@ -357,7 +371,8 @@
       "id": "a057",
       "modus": "friends",
       "intensitaet": 2,
-      "text": "Plant einen Tag nur für euch zwei und haltet das Datum sofort fest."
+      "text": "Plant einen Tag nur für euch zwei und haltet das Datum sofort fest.",
+      "party": "Plant einen Tag mit der ganzen Runde und haltet das Datum sofort fest."
     },
     {
       "id": "a058",
@@ -382,7 +397,8 @@
       "id": "a061",
       "modus": "friends",
       "intensitaet": 3,
-      "text": "Erzähl von einem Moment, in dem eure Freundschaft auf die Probe gestellt wurde, und was dich bleiben ließ."
+      "text": "Erzähl von einem Moment, in dem eure Freundschaft auf die Probe gestellt wurde, und was dich bleiben ließ.",
+      "party": "Erzähl von einem Moment, in dem deine Freundschaft mit {andere} auf die Probe gestellt wurde, und was dich bleiben ließ."
     }
   ]
 }
