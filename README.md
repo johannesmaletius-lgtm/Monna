@@ -43,10 +43,9 @@ dessen, was sie anzeigen. Die drei Skripte werden in dieser Reihenfolge geladen.
 
 | Bereich | Was passiert |
 | --- | --- |
-| Wissen | Multiple Choice mit vier Antworten. Nach dem Tipp erscheint nur die Auflösung unter „Wusstest du’s?“ – ohne richtig oder falsch. |
-| Persönliche Fragen | Nach Modus und Stufe gefiltert, mit „X ist dran“. |
+| Persönliche Fragen | Ehrliche, lustige und peinliche Fragen (u. a. „Ehrlich jetzt“, „Schätz mal“, „Entweder oder“, „Was wäre wenn“), nach Modus und Stufe gefiltert, mit „X ist dran“. Ab und zu (in etwa jeder dritten Runde) eine Wissens-Spezialfrage. |
 | Aufgaben | Kleine Dinge zum Tun, ein Teil davon mit Timer-Ring. |
-| Bunt gemischt | Wissen, Fragen und Aufgaben im Wechsel. |
+| Bunt gemischt | Vor allem persönliche Fragen, dazu rund drei Aufgaben je Runde. In etwa jeder zweiten Runde kommt eine Spezialkarte „Testen wir dein Allgemeinwissen!“: Multiple Choice mit vier Antworten, danach nur die Auflösung unter „Wusstest du’s?“ – ohne richtig oder falsch. |
 | Minispiele | Wort-Assoziation, Gedankengeschichte, Satzanfänge, Gefühlsrad, Rose/Dorn/Knospe, Spiegeln, Atem zu zweit, Zukunftsbild. |
 | Stirnraten | Quergedrehte Ansicht, Begriff riesig. Neigen nach unten = erraten, nach oben = weiter; Tippen geht immer. Runde um Runde, bis jemand „Stirnraten beenden“ wählt. Am Rundenende steht nur die Zahl der erratenen Begriffe dieser Runde. |
 | Wer bin ich? | Eine Figur wird verdeckt zugewiesen, dann Ja-Nein-Fragen ohne Zeitdruck. |
@@ -112,7 +111,7 @@ Alle Texte liegen in `data/`. Gemeinsame Felder:
 | Datei | Inhalt |
 | --- | --- |
 | `wissen.json` | 159 Fragen: `frage`, `richtig`, `falsch` (genau drei), `kategorie`, `schwierigkeit`, optional `info` |
-| `persoenlich.json` | 105 Fragen: `text`, `thema` |
+| `persoenlich.json` | 211 Fragen: `text`, `thema` |
 | `aufgaben.json` | 61 Aufgaben: `text`, optional `dauer` (Timer in Sekunden) |
 | `minispiele.json` | 38 Satzanfänge, 54 Wörter, 3 Gedankengeschichten mit je 6 Schritten, 3 Zukunftsbilder, Gefühlsrad, Rose/Dorn/Knospe, Themen fürs Spiegeln, Atemrhythmus |
 | `stirnraten.json` | 7 Kategorien mit je 40 Begriffen |
@@ -203,7 +202,8 @@ Entscheidungen, die im Auftrag offen waren:
 3. **„Lieber nicht“** zieht eine neue Karte für dieselbe Person, ohne Nachfrage und ohne
    den Fortschritt zu verändern. In geführten Übungen überspringt es den Schritt.
 4. **Stufe als Obergrenze:** „Mittel“ enthält auch leichte Karten, „Tief“ alle.
-5. **Wissen:** Auch hier steht „X ist dran“ (wer tippt); geraten wird gemeinsam. Der
+5. **Wissen** hat keine eigene Kachel mehr, sondern kommt höchstens einmal pro Runde als
+   Spezialfrage (`WISSEN_CHANCE` in `game.js`), nie als erste oder zweite Karte. Auch hier steht „X ist dran“ (wer tippt); geraten wird gemeinsam. Der
    eigene Tipp wird neutral als „euer Tipp“ markiert, ohne Farbe für richtig oder falsch.
 6. **Namen:** Leere Felder werden zu „Person 1“ und „Person 2“. Gemerkt werden Namen nur
    mit Haken.

@@ -517,6 +517,16 @@ textarea.field__input { min-height: 5.5rem; resize: none; line-height: 1.4; }
 .card__note { font-size: var(--text-s); color: var(--color-grey); }
 .card__image { align-self: center; width: 4rem; height: 4rem; object-fit: contain; }
 
+/* Spezialkarte „Testen wir dein Allgemeinwissen“: kommt selten, darf auffallen */
+.card--spezial { border-color: var(--color-fg); box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 4px var(--color-fg); }
+.card--spezial .card__kicker { color: var(--color-fg); }
+.card__titel {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-l);
+  color: var(--color-grey);
+}
+
 /* Antworten der Wissenskarten */
 .answers { display: flex; flex-direction: column; gap: var(--space-2); }
 .answer {
@@ -841,3 +851,29 @@ textarea.field__input { min-height: 5.5rem; resize: none; line-height: 1.4; }
 .field-row { display: flex; align-items: flex-end; gap: var(--space-2); }
 .field-row > .field { flex: 1; }
 .field-row > .icon-btn[hidden] { display: none; }
+
+/* iPad und andere Tablets: breiter, größer, Kacheln in zwei Spalten.
+ * Die Höhenbedingung hält Handys im Querformat heraus. */
+@media (min-width: 46rem) and (min-height: 40rem) {
+  html { font-size: 112.5%; }
+  :root {
+    --page-max: 42rem;
+    --page-padding: 2.5rem;
+    --illustration-height: clamp(9rem, 24vh, 15rem);
+    --ring-size: 13rem;
+  }
+  body { background-color: var(--color-bg); }
+  .app { box-shadow: none; }
+  .screen__body { gap: var(--space-6); padding-top: var(--space-6); }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .tiles > .tile { height: 100%; }
+  .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .card__text:not(.card__text--large) { font-size: 1.875rem; }
+  .screen__actions { flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; }
+  .screen__actions > .btn { flex: 1 1 14rem; max-width: 22rem; }
+}
+@media (min-width: 46rem) and (min-height: 40rem) and (orientation: landscape) {
+  :root { --ring-size: 9.5rem; --illustration-height: clamp(7rem, 20vh, 11rem); }
+  .screen__body { gap: var(--space-5); padding-top: var(--space-4); }
+  .card__text:not(.card__text--large) { font-size: 1.625rem; }
+}

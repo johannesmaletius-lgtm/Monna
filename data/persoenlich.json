@@ -743,6 +743,751 @@
       "modus": "friends",
       "intensitaet": 3,
       "text": "Was wünschst du dir von {andere}, wenn es dir schlecht geht?"
+    },
+    {
+      "id": "p106",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was ist das Peinlichste, das gerade in deinem Suchverlauf steht?"
+    },
+    {
+      "id": "p107",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welchen Film hast du nie gesehen, obwohl alle so tun, als müsste man ihn kennen?"
+    },
+    {
+      "id": "p108",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welches Lied singst du heimlich lauthals mit, wenn dich keiner hört?"
+    },
+    {
+      "id": "p109",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was isst du, wenn niemand zuschaut?"
+    },
+    {
+      "id": "p110",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Wie lange hast du maximal dieselbe Jogginghose am Stück getragen?"
+    },
+    {
+      "id": "p111",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welche Ausrede benutzt du am häufigsten, um irgendwo nicht hinzumüssen?"
+    },
+    {
+      "id": "p112",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welches Hobby hast du nach genau zwei Versuchen wieder aufgegeben?"
+    },
+    {
+      "id": "p113",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welche App öffnest du am Tag viel zu oft?"
+    },
+    {
+      "id": "p114",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Worüber hast du schon mal gelogen, nur um cooler zu wirken?"
+    },
+    {
+      "id": "p115",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was ist die nutzloseste Sache, die du je gekauft hast?"
+    },
+    {
+      "id": "p116",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Wie viele ungelesene Nachrichten hast du gerade – und wem antwortest du schon viel zu lange nicht?"
+    },
+    {
+      "id": "p117",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welche Serie hast du schon mal an einem einzigen Wochenende komplett durchgeschaut?"
+    },
+    {
+      "id": "p118",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welchen Trend hast du früher mitgemacht und würdest heute gern löschen?"
+    },
+    {
+      "id": "p119",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Bei welchem Thema tust du so, als hättest du Ahnung, hast aber keine?"
+    },
+    {
+      "id": "p120",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Was ist das Kindischste, das du immer noch total gern machst?"
+    },
+    {
+      "id": "p121",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Über wen hast du zuletzt heimlich die Augen verdreht?"
+    },
+    {
+      "id": "p122",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Welche Eigenart von dir würdest du bei anderen nervig finden?"
+    },
+    {
+      "id": "p123",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Wann hast du zuletzt so getan, als würdest du jemanden nicht sehen, um nicht reden zu müssen?"
+    },
+    {
+      "id": "p124",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Was hast du als Kind angestellt, von dem deine Eltern bis heute nichts wissen?"
+    },
+    {
+      "id": "p125",
+      "thema": "Ehrlich jetzt",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Welche Nachricht hast du schon mal an die falsche Person geschickt?"
+    },
+    {
+      "id": "p126",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was ist dir zuletzt so richtig peinlich gewesen?"
+    },
+    {
+      "id": "p127",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Wann hast du jemandem zurückgewunken, der gar nicht dich gemeint hat?"
+    },
+    {
+      "id": "p128",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was war dein schlimmster Haarschnitt – und wer war schuld?"
+    },
+    {
+      "id": "p129",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Wo bist du schon mal mitten in der Öffentlichkeit hingefallen oder gestolpert?"
+    },
+    {
+      "id": "p130",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welches Foto von dir dürfte niemals im Internet landen?"
+    },
+    {
+      "id": "p131",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was war dein peinlichster Moment in der Schule?"
+    },
+    {
+      "id": "p132",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welchen Satz hast du schon mal komplett falsch ausgesprochen, jahrelang?"
+    },
+    {
+      "id": "p133",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Wann hast du dich zuletzt richtig verplappert?"
+    },
+    {
+      "id": "p134",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Was war dein peinlichstes Date oder Kennenlernen?"
+    },
+    {
+      "id": "p135",
+      "thema": "Peinlich",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Für welches Outfit von früher schämst du dich heute am meisten?"
+    },
+    {
+      "id": "p136",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du wachst morgen als Haustier von {andere} auf. Wie läuft dein Tag?"
+    },
+    {
+      "id": "p137",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du bekommst eine eigene Talkshow. Wie heißt sie, und wer ist der erste Gast?"
+    },
+    {
+      "id": "p138",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Ab morgen läuft bei jedem Betreten eines Raums deine Titelmusik. Welches Lied ist es?"
+    },
+    {
+      "id": "p139",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du musst ein Jahr lang jeden Tag dasselbe essen. Was nimmst du?"
+    },
+    {
+      "id": "p140",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du darfst eine Regel einführen, an die sich alle Menschen halten müssen. Welche?"
+    },
+    {
+      "id": "p141",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du gewinnst eine Million, darfst sie aber nur für Unsinn ausgeben. Was kaufst du zuerst?"
+    },
+    {
+      "id": "p142",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du könntest mit einem Tier reden. Welches – und was fragst du es?"
+    },
+    {
+      "id": "p143",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Über dein Leben wird ein Film gedreht. Wer spielt dich, und wie heißt der Film?"
+    },
+    {
+      "id": "p144",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du bist für einen Tag unsichtbar. Was machst du als Erstes?"
+    },
+    {
+      "id": "p145",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du landest in einer Zombie-Apokalypse. Wie lange überlebst du – ehrlich?"
+    },
+    {
+      "id": "p146",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du darfst nur noch ein einziges Wort sagen, für immer. Welches nimmst du?"
+    },
+    {
+      "id": "p147",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du hast eine Superkraft, aber sie ist total nutzlos. Welche wäre es?"
+    },
+    {
+      "id": "p148",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Du wirst berühmt – wofür am wahrscheinlichsten?"
+    },
+    {
+      "id": "p149",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Du könntest einen Tag mit {andere} tauschen. Was würdest du ausprobieren?"
+    },
+    {
+      "id": "p150",
+      "thema": "Was wäre wenn",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Du könntest eine Entscheidung aus deinem Leben rückgängig machen. Eine lustige, bitte!"
+    },
+    {
+      "id": "p151",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Was bestellt {andere} beim Lieferdienst am häufigsten? {andere} löst auf."
+    },
+    {
+      "id": "p152",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Wovor ekelt sich {andere} am meisten? {andere} löst auf."
+    },
+    {
+      "id": "p153",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Welchen Promi findet {andere} heimlich toll? {andere} löst auf."
+    },
+    {
+      "id": "p154",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Welches Emoji benutzt {andere} am häufigsten? {andere} löst auf."
+    },
+    {
+      "id": "p155",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Was war das erste Lieblingsband- oder Lieblingssänger-Poster von {andere}? {andere} löst auf."
+    },
+    {
+      "id": "p156",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Was würde {andere} als Erstes retten, wenn es brennt? {andere} löst auf."
+    },
+    {
+      "id": "p157",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Wie viele Paar Schuhe besitzt {andere}? {andere} löst auf."
+    },
+    {
+      "id": "p158",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Welches Schulfach hat {andere} gehasst? {andere} löst auf."
+    },
+    {
+      "id": "p159",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Wie lange braucht {andere} morgens im Bad? {andere} löst auf."
+    },
+    {
+      "id": "p160",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Bei welchem Film hat {andere} geweint? {andere} löst auf."
+    },
+    {
+      "id": "p161",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Was wäre der Traumjob von {andere}, wenn Geld egal wäre? {andere} löst auf."
+    },
+    {
+      "id": "p162",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Welche Pizza bestellt {andere} immer? {andere} löst auf."
+    },
+    {
+      "id": "p163",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was glaubst du: Wovor hatte {andere} als Kind am meisten Angst? {andere} löst auf."
+    },
+    {
+      "id": "p164",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Was glaubst du: Was ist das Verrückteste, das {andere} je gemacht hat? {andere} löst auf."
+    },
+    {
+      "id": "p165",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Was glaubst du: Worauf ist {andere} heimlich ein bisschen eitel? {andere} löst auf."
+    },
+    {
+      "id": "p166",
+      "thema": "Schätz mal",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Was glaubst du: Wann hat {andere} zuletzt geschummelt? {andere} löst auf."
+    },
+    {
+      "id": "p167",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Nie wieder Käse oder nie wieder Schokolade? Und warum?"
+    },
+    {
+      "id": "p168",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Immer fünf Minuten zu spät oder immer zwanzig Minuten zu früh?"
+    },
+    {
+      "id": "p169",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Lieber jeden Tag Schluckauf oder jeden Tag einen Ohrwurm vom selben Schlager?"
+    },
+    {
+      "id": "p170",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Lieber deine Gedanken laut ausgesprochen oder dein Suchverlauf öffentlich?"
+    },
+    {
+      "id": "p171",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Lieber ein Jahr ohne Handy oder ein Jahr ohne Musik?"
+    },
+    {
+      "id": "p172",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Lieber mit einer Ente in Pferdegröße kämpfen oder mit hundert Pferden in Entengröße?"
+    },
+    {
+      "id": "p173",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Lieber immer nasse Socken oder immer einen Stein im Schuh?"
+    },
+    {
+      "id": "p174",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Lieber Camping im Regen oder Luxushotel mit schlechtem Essen?"
+    },
+    {
+      "id": "p175",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Lieber jeden Satz singen müssen oder jeden Satz reimen?"
+    },
+    {
+      "id": "p176",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Lieber eine Woche bei deinen Eltern wohnen oder eine Woche bei deinem Chef?"
+    },
+    {
+      "id": "p177",
+      "thema": "Entweder oder",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Lieber dein Tagebuch von früher vorlesen oder deine alten Chatverläufe zeigen?"
+    },
+    {
+      "id": "p178",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was ist dein absolutes Guilty Pleasure?"
+    },
+    {
+      "id": "p179",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was ist deine unpopulärste Meinung?"
+    },
+    {
+      "id": "p180",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welches Essen findest du überbewertet?"
+    },
+    {
+      "id": "p181",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was ist deine seltsamste Angewohnheit?"
+    },
+    {
+      "id": "p182",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welches Gerücht über dich würdest du am liebsten selbst in die Welt setzen?"
+    },
+    {
+      "id": "p183",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Was ist deine größte Macke im Haushalt?"
+    },
+    {
+      "id": "p184",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Wofür gibst du eindeutig zu viel Geld aus?"
+    },
+    {
+      "id": "p185",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 1,
+      "text": "Welcher Mensch hat dich zuletzt so richtig genervt – ohne Namen?"
+    },
+    {
+      "id": "p186",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Welche Charaktereigenschaft hättest du gern, hast sie aber leider überhaupt nicht?"
+    },
+    {
+      "id": "p187",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "In welcher Situation wirst du zur Diva?"
+    },
+    {
+      "id": "p188",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Worauf bist du eifersüchtig, obwohl es albern ist?"
+    },
+    {
+      "id": "p189",
+      "thema": "Hand aufs Herz",
+      "modus": "beide",
+      "intensitaet": 2,
+      "text": "Was war die dümmste Idee, die du trotzdem umgesetzt hast?"
+    },
+    {
+      "id": "p190",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 1,
+      "text": "Was war das Erste, das dir an {andere} komisch vorkam?"
+    },
+    {
+      "id": "p191",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 1,
+      "text": "Welche Angewohnheit von {andere} würdest du am liebsten heimlich abstellen?"
+    },
+    {
+      "id": "p192",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 1,
+      "text": "Wer von euch würde in einer Quizshow peinlicher verlieren – und warum?"
+    },
+    {
+      "id": "p193",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 1,
+      "text": "Was war euer albernster Streit?"
+    },
+    {
+      "id": "p194",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 1,
+      "text": "Welchen Spitznamen hast du heimlich für {andere}?"
+    },
+    {
+      "id": "p195",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 1,
+      "text": "Was macht {andere} im Schlaf, das {andere} selbst nicht weiß?"
+    },
+    {
+      "id": "p196",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 1,
+      "text": "Wer von euch ist die größere Dramaqueen bei einer Erkältung?"
+    },
+    {
+      "id": "p197",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 1,
+      "text": "Was würdest du {andere} nie wieder kochen lassen?"
+    },
+    {
+      "id": "p198",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 2,
+      "text": "Was hast du am Anfang eurer Beziehung vor {andere} verheimlicht, weil es dir peinlich war?"
+    },
+    {
+      "id": "p199",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 2,
+      "text": "Welches Outfit von {andere} findest du heimlich schrecklich?"
+    },
+    {
+      "id": "p200",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 2,
+      "text": "Was hast du {andere} schon mal vorgespielt, um gut dazustehen?"
+    },
+    {
+      "id": "p201",
+      "thema": "Wir",
+      "modus": "couple",
+      "intensitaet": 2,
+      "text": "Was ist das Romantischste, das du je geplant hast – und hat es geklappt?"
+    },
+    {
+      "id": "p202",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 1,
+      "text": "Was war das Peinlichste, das ihr zusammen erlebt habt?",
+      "party": "Was war das Peinlichste, das du mit {andere} zusammen erlebt hast?"
+    },
+    {
+      "id": "p203",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 1,
+      "text": "Wer von euch würde zuerst im Gefängnis landen – und wofür?",
+      "party": "Wer aus dieser Runde würde zuerst im Gefängnis landen – und wofür?"
+    },
+    {
+      "id": "p204",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 1,
+      "text": "Welches Geheimnis von {andere} würdest du für ein Stück Kuchen verraten? (Nur ein kleines!)"
+    },
+    {
+      "id": "p205",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 1,
+      "text": "Welche Macke von {andere} kennst nur du?"
+    },
+    {
+      "id": "p206",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 1,
+      "text": "Wer von euch beiden wäre in einer Reality-Show schneller raus?",
+      "party": "Wer aus dieser Runde wäre in einer Reality-Show als Erstes raus?"
+    },
+    {
+      "id": "p207",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 1,
+      "text": "Was war dein erster Gedanke, als du {andere} zum ersten Mal tanzen gesehen hast?"
+    },
+    {
+      "id": "p208",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 1,
+      "text": "Welche Geschichte über {andere} erzählst du anderen am liebsten?"
+    },
+    {
+      "id": "p209",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 2,
+      "text": "Bei welcher Entscheidung von {andere} hast du gedacht: „Oh nein“, aber nichts gesagt?"
+    },
+    {
+      "id": "p210",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 2,
+      "text": "Was hast du {andere} nie erzählt, weil du dich geschämt hast?"
+    },
+    {
+      "id": "p211",
+      "thema": "Freundschaft",
+      "modus": "friends",
+      "intensitaet": 2,
+      "text": "Welchen Schwarm von {andere} fandest du ganz furchtbar?"
     }
   ]
 }
