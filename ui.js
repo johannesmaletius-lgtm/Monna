@@ -322,8 +322,8 @@
     seite('ende', {
       kopf: kopf({ schliessen: zurueck }),
       inhalt: [bild('end-danke'),
-        headline(o.klein || 'Danke für', o.gross || 'diese Runde', { zentriert: true }),
-        h('p', { class: 'text text--muted text--center' }, o.text || 'Schön, dass ihr euch Zeit füreinander genommen habt.')],
+        headline(o.klein || 'Runde', o.gross || 'geschafft', { zentriert: true }),
+        o.text ? h('p', { class: 'text text--muted text--center' }, o.text) : null],
       aktionen: [knopf(o.nochmalText || 'Noch eine Runde', o.nochmal || neuStarten),
         knopf(o.zurueckText || 'Zurück zum Menü', zurueck, 'ghost')],
     });
@@ -336,8 +336,8 @@
       kopf: kopf({ zurueck }),
       zentriert: true,
       inhalt: [bild('empty-pause'),
-        headline('Gerade liegt hier', 'nichts auf dem Stapel', { zentriert: true }),
-        h('p', { class: 'text text--muted text--center' }, text || 'Für eure Auswahl gibt es hier noch keine Karten. Probiert eine andere Stufe oder ein anderes Spiel.')],
+        headline(null, 'Keine Karten', { zentriert: true }),
+        h('p', { class: 'text text--muted text--center' }, text || 'Für diese Auswahl gibt es keine Karten. Probiert eine andere Stufe oder ein anderes Spiel.')],
       aktionen: [knopf('Zurück', zurueck)],
     });
   }
@@ -350,8 +350,7 @@
         kopf(),
         h('div', { class: 'screen__body screen__body--center' },
           bild('empty-pause'),
-          headline('Kurze Pause', 'Lasst euch Zeit', { zentriert: true }),
-          h('p', { class: 'text text--muted text--center' }, 'Holt euch etwas zu trinken, atmet durch. Die Karte wartet auf euch.')),
+          headline(null, 'Pause', { zentriert: true })),
         h('footer', { class: 'screen__actions' },
           knopf('Weiterspielen', schliessen),
           knopf('Zum Menü', () => { schliessen(); zurueck(); }, 'ghost'))));
@@ -369,8 +368,8 @@
     seite('start', {
       kopf: kopf({ rechts: iconKnopf('info', 'Über Monna', () => gehe('ueber')) }),
       inhalt: [bild('hero-start', 'illustration illustration--hero'),
-        headline('Ein ruhiges Kartenspiel', 'Monna', { zentriert: true }),
-        h('p', { class: 'text text--muted text--center' }, 'Für zwei, die sich Zeit füreinander nehmen. Ein Handy, reihum weitergegeben. Keine Punkte, keine Gewinner.')],
+        headline('Das Kartenspiel', 'Monna', { zentriert: true }),
+        h('p', { class: 'text text--muted text--center' }, 'Fragen und Aufgaben zu zweit oder in der Runde. Ein Handy, reihum weitergegeben.')],
       aktionen: bekannt
         ? [knopf('Weiter mit ' + Game.alleNamen(), () => gehe('menu')),
           knopf('Neu beginnen', () => gehe('modus'), 'ghost')]
@@ -444,7 +443,7 @@
     { id: 'mix', party: true, titel: 'Bunt gemischt', text: 'Fragen und Aufgaben, ab und zu eine Wissensfrage', bild: 'cat-mix', ziel: ['runde', { typ: 'mix' }] },
     { id: 'fragen', party: true, titel: 'Persönliche Fragen', text: 'Ehrliche, lustige und peinliche Fragen über euch', bild: 'cat-fragen', ziel: ['runde', { typ: 'fragen' }] },
     { id: 'aufgaben', party: true, titel: 'Aufgaben', text: 'Kleine Dinge zum Tun, manche mit Timer', bild: 'cat-aufgaben', ziel: ['runde', { typ: 'aufgaben' }] },
-    { id: 'minispiele', titel: 'Minispiele', text: 'Acht ruhige Übungen für zwei', bild: 'cat-minispiele', ziel: ['minispiele'] },
+    { id: 'minispiele', titel: 'Minispiele', text: 'Acht kurze Spiele für zwei', bild: 'cat-minispiele', ziel: ['minispiele'] },
     { id: 'stirnraten', titel: 'Stirnraten', text: 'Handy an die Stirn und raten, was draufsteht', bild: 'cat-stirnraten', ziel: ['stirnraten'] },
     { id: 'werbinich', titel: 'Wer bin ich?', text: 'Ja-Nein-Fragen ohne Zeitdruck', bild: 'cat-werbinich', ziel: ['werbinich'] },
     { id: 'hku', titel: 'Heiraten, Küssen, Weg damit', text: 'Drei Dinge, drei Entscheidungen, ein Gespräch', bild: 'cat-hku', ziel: ['hku'] },
@@ -557,8 +556,7 @@
     fragen(karte) {
       return [h('div', { class: 'card card--grow' },
         h('span', { class: 'card__kicker' }, karte.thema || 'Persönliche Frage'),
-        h('p', { class: 'card__text' }, Game.einsetzen(karte.text)),
-        h('p', { class: 'card__note' }, Game.andere() + ' hört zu und darf nachfragen.'))];
+        h('p', { class: 'card__text' }, Game.einsetzen(karte.text)))];
     },
 
     aufgaben(karte) {

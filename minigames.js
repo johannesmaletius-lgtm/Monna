@@ -53,7 +53,7 @@
   route('minispiele', () => {
     seite('minispiele', {
       kopf: kopf({ zurueck, titel: 'Minispiele' }),
-      inhalt: [headline('Ruhige Übungen', 'für euch zwei'),
+      inhalt: [headline(null, 'Minispiele'),
         h('div', { class: 'tiles' }, SPIELE.map(s => kachel({
           id: s.id, titel: s.titel, text: s.text, bild: s.bild, kompakt: true, onclick: () => gehe(s.ziel[0], s.ziel[1]),
         })))],
@@ -119,7 +119,7 @@
         aktionen: [knopf('Fertig', abschluss)],
       });
     };
-    const abschluss = () => ende({ klein: 'Danke fürs', gross: 'Mitkommen', zurueckText: ZURUECK_AUSWAHL });
+    const abschluss = () => ende({ zurueckText: ZURUECK_AUSWAHL });
 
     const erzaehlen = () => gefuehrt({
       titel: geschichte.titel,
@@ -131,8 +131,8 @@
         schritt('deutung-frage', geschichte.titel, {
           zentriert: true,
           inhalt: [bild(geschichte.bild),
-            headline('Ihr seid angekommen', 'Mögt ihr eine Deutung?', { zentriert: true }),
-            h('p', { class: 'text text--muted text--center' }, 'Zu jedem Bild gibt es eine verspielte Lesart. Ihr könnt sie ansehen oder eure Bilder einfach so stehen lassen.')],
+            headline(null, 'Deutung ansehen?', { zentriert: true }),
+            h('p', { class: 'text text--muted text--center' }, 'Zu jedem Bild gibt es eine verspielte Lesart.')],
           aktionen: [knopf('Deutung ansehen', () => deutung(ausgelassen)), knopf('Ohne Deutung beenden', abschluss, 'ghost')],
         });
       },
@@ -142,7 +142,7 @@
       zentriert: true,
       inhalt: [bild(geschichte.bild),
         headline('Gedankengeschichte', geschichte.titel, { zentriert: true }),
-        h('p', { class: 'text text--muted text--center' }, Game.einsetzen('{dran} liest jeden Schritt laut vor. Dann beschreibt ihr beide, was ihr vor euch seht. Es gibt kein Richtig und kein Falsch.'))],
+        h('p', { class: 'text text--muted text--center' }, Game.einsetzen('{dran} liest jeden Schritt laut vor. Dann beschreibt ihr beide, was ihr vor euch seht.'))],
       aktionen: [knopf('Beginnen', erzaehlen), lieberNicht(zurueck, 'Lieber eine andere Geschichte')],
     });
   });
@@ -170,12 +170,11 @@
     gefuehrt({
       titel: bildDef.titel,
       schritte: bildDef.schritte.map((s, i) => ({
-        text: s, notiz: 'Lasst euch Zeit. Erst erzählt {dran}, dann {andere}.',
+        text: s, notiz: 'Erst erzählt {dran}, dann {andere}.',
         extra: i === letzter ? () => schreibfeld('Ein Satz für euer Bild (optional)') : null,
       })),
       fertig: () => ende({
-        klein: 'Ein schönes Bild', gross: 'Haltet es fest', zurueckText: ZURUECK_AUSWAHL,
-        text: 'Vielleicht mögt ihr euch gegenseitig sagen, worauf ihr euch am meisten freut.',
+        zurueckText: ZURUECK_AUSWAHL,
       }),
     });
   });
@@ -292,7 +291,7 @@
     let runde = 0;
 
     function waehlen() {
-      if (runde >= 2) { ende({ klein: 'Danke fürs', gross: 'Hinspüren', zurueckText: ZURUECK_AUSWAHL }); return; }
+      if (runde >= 2) { ende({ zurueckText: ZURUECK_AUSWAHL }); return; }
       fortschritt(runde / 2);
       const feiner = h('div', { class: 'chips chips--center', role: 'radiogroup', 'aria-label': 'Genaueres Gefühl' });
       const hinweis = text('Tippe auf den Bereich, der am ehesten passt.', 'text text--muted text--center');
@@ -326,8 +325,7 @@
           h('div', { class: 'card card--grow' },
             h('span', { class: 'card__kicker' }, Game.dran() + ' fühlt sich gerade'),
             h('p', { class: 'card__text card__text--large' }, wort),
-            h('p', { class: 'card__text', style: 'font-size: var(--text-l)' }, zufall(cfg.impulse)),
-            h('p', { class: 'card__note' }, Game.andere() + ' hört zu. Gefühle müssen nicht erklärt oder gelöst werden.'))],
+            h('p', { class: 'card__text', style: 'font-size: var(--text-l)' }, zufall(cfg.impulse)))],
         aktionen: [knopf('Weiter', naechste, null, { 'data-aktion': 'weiter' })],
       });
     }
@@ -346,7 +344,7 @@
     let i = 0;
     const zeigen = () => {
       if (i >= teile.length) {
-        ende({ klein: 'Rose, Dorn, Knospe', gross: 'Danke fürs Teilen', zurueckText: ZURUECK_AUSWAHL });
+        ende({ zurueckText: ZURUECK_AUSWAHL });
         return;
       }
       const teil = teile[i];
@@ -358,7 +356,7 @@
           headline(teil.untertitel, teil.titel, { zentriert: true }),
           h('div', { class: 'card card--grow', 'data-teil': teil.id },
             h('p', { class: 'card__text' }, zufall(teil.fragen)),
-            h('p', { class: 'card__note' }, Game.einsetzen('Erst erzählt {dran}, dann {andere}. Zuhören genügt – niemand muss etwas lösen.')))],
+            h('p', { class: 'card__note' }, Game.einsetzen('Erst erzählt {dran}, dann {andere}.')))],
         aktionen: [knopf('Weiter', weiter, null, { 'data-aktion': 'weiter' }), lieberNicht(weiter)],
       });
     };
@@ -378,7 +376,7 @@
     let durchgang = 0;
 
     function thema() {
-      if (durchgang >= 2) { ende({ klein: 'Gehört und', gross: 'verstanden', zurueckText: ZURUECK_AUSWAHL }); return; }
+      if (durchgang >= 2) { ende({ zurueckText: ZURUECK_AUSWAHL }); return; }
       const sprecher = Game.dran();
       const zuhoerer = Game.andere();
       const karte = Game.ziehen('spiegeln', themen);
@@ -395,12 +393,12 @@
         () => ({
           chip: zuhoerer + ' spiegelt',
           karte: [h('span', { class: 'card__kicker' }, 'In eigenen Worten'), h('p', { class: 'card__text' }, '„Ich habe gehört, dass …“'),
-            h('p', { class: 'card__note' }, 'Gib wieder, was bei dir angekommen ist. Ohne Deutung und ohne Bewertung.')],
+            h('p', { class: 'card__note' }, 'Gib wieder, was du gehört hast.')],
         }),
         () => ({
           chip: sprecher + ' ergänzt',
           karte: [h('span', { class: 'card__kicker' }, 'Nachspüren'), h('p', { class: 'card__text' }, 'Fühlst du dich verstanden?'),
-            h('p', { class: 'card__note' }, 'Ergänze, was noch fehlt – oder sag einfach Danke.')],
+            h('p', { class: 'card__note' }, 'Ergänze, was noch fehlt.')],
         }),
       ];
 
@@ -465,8 +463,7 @@
       const einatmen = () => {
         if (zug >= cfg.atemzuege) {
           ende({
-            klein: 'Angekommen', gross: 'Wie fühlt es sich an?', nochmalText: 'Noch einmal atmen', zurueckText: ZURUECK_AUSWAHL,
-            text: 'Bleibt noch einen Moment so. Wenn ihr mögt, sagt euch ein Wort dazu.',
+            nochmalText: 'Noch einmal atmen', zurueckText: ZURUECK_AUSWAHL,
           });
           return;
         }
@@ -480,9 +477,9 @@
     schritt('atem-start', 'Atem zu zweit', {
       zentriert: true,
       inhalt: [bild('game-atem'),
-        headline('Atem zu zweit', 'Kommt gemeinsam an', { zentriert: true }),
+        headline(null, 'Atem zu zweit', { zentriert: true }),
         h('p', { class: 'text text--muted text--center' },
-          'Setzt euch bequem hin, gern Rücken an Rücken oder Hand in Hand. Der Kreis wächst beim Einatmen und wird kleiner beim Ausatmen. ' +
+          'Der Kreis wächst beim Einatmen und wird kleiner beim Ausatmen. ' +
           cfg.atemzuege + ' Atemzüge, etwa eine Minute.')],
       aktionen: [knopf('Beginnen', atmen, null, { 'data-aktion': 'weiter' }), lieberNicht(zurueck)],
     });
@@ -696,7 +693,7 @@
 
     function beenden() {
       UI.aufraeumen();
-      ende({ klein: 'Danke fürs', gross: 'Mitraten', nochmalText: 'Noch einmal Stirnraten' });
+      ende({ nochmalText: 'Noch einmal Stirnraten' });
     }
 
     vorbereiten();
@@ -748,7 +745,7 @@
       const ideen = Game.mischen(cfg.fragen).slice(0, 3);
       schritt('wbi-fragen', 'Wer bin ich?', {
         inhalt: [dranChip(rater + ' fragt'),
-          headline('Ganz ohne Zeitdruck', 'Wer bin ich?'),
+          headline(null, 'Wer bin ich?'),
           h('div', { class: 'card' },
             h('span', { class: 'card__kicker' }, 'So geht’s'),
             h('p', { class: 'card__note', style: 'color: var(--color-fg)' }, rater + ' stellt Fragen, die sich mit Ja oder Nein beantworten lassen. ' + wissend + ' antwortet ehrlich und darf kleine Hinweise geben.'),
@@ -764,9 +761,9 @@
         zentriert: true,
         inhalt: [bild('cat-werbinich', 'illustration illustration--small'),
           headline('Du warst', figur.name, { zentriert: true }),
-          h('p', { class: 'text text--muted text--center' }, 'Welche Frage hat am meisten geholfen? Und was verbindet ihr beide mit dieser Figur?')],
+          h('p', { class: 'text text--muted text--center' }, 'Welche Frage hat am meisten geholfen?')],
         aktionen: [knopf('Nächste Figur – ' + wissend + ' rät', () => { Game.wechseln(); neueFigur(); }, null, { 'data-aktion': 'weiter' }),
-          knopf('Beenden', () => ende({ klein: 'Danke fürs', gross: 'Rätseln' }), 'ghost', { 'data-aktion': 'beenden' })],
+          knopf('Beenden', () => ende(), 'ghost', { 'data-aktion': 'beenden' })],
       });
     }
 
