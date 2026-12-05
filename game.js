@@ -22,7 +22,7 @@
   const MODI = [
     { id: 'couple', name: 'Couple', text: 'Für euch zwei als Paar.', bild: 'mode-couple', verfuegbar: true },
     { id: 'friends', name: 'Friends', text: 'Für zwei gute Freunde.', bild: 'mode-friends', verfuegbar: true },
-    { id: 'party', name: 'Party', text: 'Für die große Runde.', bild: 'mode-party', verfuegbar: false },
+    { id: 'party', name: 'Party', text: 'Für die große Runde, bis zu 6 Leute.', bild: 'mode-party', verfuegbar: true },
   ];
 
   const INTENSITAETEN = [
@@ -34,12 +34,17 @@
   /** Karten pro Runde in den Kartenkategorien. */
   const RUNDENLAENGE = 10;
 
+  /** Spielerzahl im Party-Modus. */
+  const MIN_SPIELER = 2;
+  const MAX_SPIELER = 6;
+
   const zustand = {
-    modus: null,          // 'couple' | 'friends'
-    namen: ['', ''],
+    modus: null,          // 'couple' | 'friends' | 'party'
+    namen: ['', ''],      // im Party-Modus 2–6 Einträge
     namenMerken: false,
     intensitaet: 2,       // 1–3, es gelten alle Karten bis zu dieser Stufe
     dran: 0,              // Index der Person, die gerade an der Reihe ist
+    gegenueber: 1,        // Index der Person, die {andere} auf der aktuellen Karte ist
   };
 
   const daten = {};       // Inhalt der JSON-Dateien, nach Schlüssel aus DATEIEN
@@ -101,8 +106,10 @@
 
   /* ---- Filter ------------------------------------------------------------ */
 
+  /** Im Party-Modus gelten alle Karten für Freunde, aber keine reinen Paar-Karten. */
   function passtModus(karte) {
     const m = karte.modus || 'beide';
+    if (zustand.modus === 'party') return m === 'beide' || m === 'friends' || m === 'party';
     return m === 'beide' || m === zustand.modus;
   }
 
@@ -136,7 +143,8 @@
 
   /** Reihenfolge der Kartenarten für „Bunt gemischt“: ausgewogen, aber nicht starr. */
   function mixFolge(laenge) {
-    const arten = ['wissen', 'fragen', 'aufgaben'].filter(a => QUELLEN[a]().length);
+    const basis = zustand.modus === 'party' ? ['fragen', 'aufgaben'] : ['wissen', 'fragen', 'aufgaben'];
+    const arten = basis.filter(a => QUELLEN[a]().length);
     let folge = [];
     while (arten.length && folge.length < laenge) folge = folge.concat(mischen(arten));
     return folge.slice(0, laenge);
@@ -154,9 +162,26 @@
     const n = (zustand.namen[index] || '').trim();
     return n || 'Person ' + (index + 1);
   }
+  const anzahl = () => zustand.modus === 'party' ? zustand.namen.length : 2;
+  const party = () => zustand.modus === 'party';
   const dran = () => name(zustand.dran);
-  const andere = () => name(1 - zustand.dran);
-  function wechseln() { zustand.dran = 1 - zustand.dran; }
+  const andere = () => name(zustand.gegenueber);
+  /** Alle Namen, z. B. „Anna, Ben & Cleo“. */
+  function alleNamen() {
+    const liste = Array.from({ length: anzahl() }, (_, i) => name(i));
+    return liste.length > 1 ? liste.slice(0, -1).join(', ') + ' & ' + liste[liste.length - 1] : liste.join('');
+  }
+  /** Im Party-Modus ist {andere} eine zufällige andere Person aus der Runde. */
+  function gegenueberWaehlen() {
+    const n = anzahl();
+    if (n <= 2) { zustand.gegenueber = 1 - zustand.dran; return; }
+    const r = Math.floor(Math.random() * (n - 1));
+    zustand.gegenueber = r >= zustand.dran ? r + 1 : r;
+  }
+  function wechseln() {
+    zustand.dran = (zustand.dran + 1) % anzahl();
+    gegenueberWaehlen();
+  }
 
   /** Ersetzt die Platzhalter {dran} und {andere} in Kartentexten durch die Namen. */
   function einsetzen(text) {
@@ -172,6 +197,13 @@
     try { localStorage.setItem(SPEICHER, JSON.stringify(e)); } catch (_) { /* privater Modus: egal */ }
   }
 
+  function namenAnpassen() {
+    const n = party() ? Math.min(MAX_SPIELER, Math.max(MIN_SPIELER, zustand.namen.length)) : 2;
+    const liste = zustand.namen.slice(0, n);
+    while (liste.length < n) liste.push('');
+    zustand.namen = liste;
+  }
+
   function einstellungenLaden() {
     let e = null;
     try { e = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch (_) { e = null; }
@@ -180,16 +212,20 @@
     if ([1, 2, 3].includes(e.intensitaet)) zustand.intensitaet = e.intensitaet;
     zustand.namenMerken = e.namenMerken === true;
     if (zustand.namenMerken && Array.isArray(e.namen)) {
-      zustand.namen = [String(e.namen[0] || ''), String(e.namen[1] || '')];
+      zustand.namen = e.namen.slice(0, MAX_SPIELER).map(n => String(n || '').slice(0, 24));
     }
+    namenAnpassen();
   }
 
-  function setModus(id) { zustand.modus = id; speichern(); }
+  function setModus(id) { zustand.modus = id; namenAnpassen(); speichern(); }
   function setIntensitaet(wert) { zustand.intensitaet = wert; speichern(); }
-  function setNamen(a, b, merken) {
-    zustand.namen = [a.trim().slice(0, 24), b.trim().slice(0, 24)];
+  /** @param namen Liste der Namen (2 bzw. im Party-Modus 2–6) */
+  function setNamen(namen, merken) {
+    zustand.namen = namen.slice(0, MAX_SPIELER).map(n => String(n || '').trim().slice(0, 24));
+    namenAnpassen();
     zustand.namenMerken = !!merken;
     zustand.dran = 0;
+    gegenueberWaehlen();
     speichern();
   }
 
@@ -212,11 +248,11 @@
 
   global.Monna = global.Monna || {};
   global.Monna.Game = {
-    MODI, INTENSITAETEN, RUNDENLAENGE, QUELLEN,
+    MODI, INTENSITAETEN, RUNDENLAENGE, MIN_SPIELER, MAX_SPIELER, QUELLEN,
     zustand, daten,
     Stapel, mischen, ziehen, mixFolge, antworten,
     passt, passtModus, filtern,
-    name, dran, andere, wechseln, einsetzen, bereit,
+    name, dran, andere, wechseln, einsetzen, bereit, anzahl, party, alleNamen,
     setModus, setIntensitaet, setNamen, einstellungenLaden, speichern, laden,
   };
 })(window);

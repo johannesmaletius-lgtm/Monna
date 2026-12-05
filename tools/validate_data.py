@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-MODI = {"couple", "friends", "beide"}
+MODI = {"couple", "friends", "party", "beide"}
 INTENSITAETEN = {1, 2, 3}
 PLATZHALTER = {"{dran}", "{andere}"}
 

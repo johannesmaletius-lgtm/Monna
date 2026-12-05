@@ -372,7 +372,7 @@
         headline('Ein ruhiges Kartenspiel', 'Monna', { zentriert: true }),
         h('p', { class: 'text text--muted text--center' }, 'Für zwei, die sich Zeit füreinander nehmen. Ein Handy, reihum weitergegeben. Keine Punkte, keine Gewinner.')],
       aktionen: bekannt
-        ? [knopf('Weiter mit ' + Game.name(0) + ' & ' + Game.name(1), () => gehe('menu')),
+        ? [knopf('Weiter mit ' + Game.alleNamen(), () => gehe('menu')),
           knopf('Neu beginnen', () => gehe('modus'), 'ghost')]
         : [knopf('Los geht’s', () => gehe('modus'))],
     });
@@ -401,18 +401,38 @@
       el.eingabe = eingabe;
       return el;
     };
-    const a = feld('Erste Person', z.namen[0]);
-    const b = feld('Zweite Person', z.namen[1]);
+    const party = Game.party();
+    const ORDNUNG = ['Erste', 'Zweite', 'Dritte', 'Vierte', 'Fünfte', 'Sechste'];
+    const felder = [];
+    const liste = h('div', { class: 'group', style: 'gap: var(--space-4)' });
+    const mehr = knopf('Person hinzufügen', () => { neuesFeld(''); zeichne(); felder[felder.length - 1].eingabe.focus(); },
+      'ghost small', { 'data-aktion': 'person-dazu' });
+    function neuesFeld(wert) { felder.push(feld('', wert)); }
+    function zeichne() {
+      felder.forEach((f, i) => {
+        f.querySelector('.field__label').textContent = ORDNUNG[i] + ' Person';
+        f.entfernen = f.entfernen || iconKnopf('close', 'Person entfernen', () => {
+          felder.splice(felder.indexOf(f), 1);
+          zeichne();
+        });
+        f.entfernen.hidden = !party || felder.length <= Game.MIN_SPIELER;
+      });
+      liste.replaceChildren(...felder.map(f => party
+        ? h('div', { class: 'field-row' }, f, f.entfernen) : f));
+      mehr.hidden = !party || felder.length >= Game.MAX_SPIELER;
+    }
+    z.namen.forEach(neuesFeld);
+    zeichne();
     const merken = h('input', { type: 'checkbox', checked: z.namenMerken });
     const weiter = () => {
-      Game.setNamen(a.eingabe.value, b.eingabe.value, merken.checked);
+      Game.setNamen(felder.map(f => f.eingabe.value), merken.checked);
       gehe('menu');
     };
     seite('namen', {
       kopf: kopf({ zurueck }),
-      inhalt: [headline('Wie heißt', 'ihr beiden?'),
+      inhalt: [party ? headline('Wer spielt', 'heute mit?') : headline('Wie heißt', 'ihr beiden?'),
         h('form', { class: 'group', style: 'gap: var(--space-4)', onsubmit: e => { e.preventDefault(); weiter(); } },
-          a, b,
+          liste, mehr,
           h('label', { class: 'check' }, merken, h('span', {}, 'Namen auf diesem Gerät merken')),
           h('p', { class: 'text text--muted text--small' }, 'Ohne Haken vergisst Monna eure Namen, sobald ihr die App schließt. Antworten werden nie gespeichert.'),
           h('button', { type: 'submit', hidden: true }))],
@@ -421,10 +441,10 @@
   });
 
   const KATEGORIEN = [
-    { id: 'mix', titel: 'Bunt gemischt', text: 'Wissen, Fragen und Aufgaben im Wechsel', bild: 'cat-mix', ziel: ['runde', { typ: 'mix' }] },
+    { id: 'mix', party: true, titel: 'Bunt gemischt', text: 'Wissen, Fragen und Aufgaben im Wechsel', bild: 'cat-mix', ziel: ['runde', { typ: 'mix' }] },
     { id: 'wissen', titel: 'Wissen', text: 'Gemeinsam rätseln, ganz ohne richtig oder falsch', bild: 'cat-wissen', ziel: ['runde', { typ: 'wissen' }] },
-    { id: 'fragen', titel: 'Persönliche Fragen', text: 'Erzählen, zuhören, nachfragen', bild: 'cat-fragen', ziel: ['runde', { typ: 'fragen' }] },
-    { id: 'aufgaben', titel: 'Aufgaben', text: 'Kleine Dinge zum Tun, manche mit Timer', bild: 'cat-aufgaben', ziel: ['runde', { typ: 'aufgaben' }] },
+    { id: 'fragen', party: true, titel: 'Persönliche Fragen', text: 'Erzählen, zuhören, nachfragen', bild: 'cat-fragen', ziel: ['runde', { typ: 'fragen' }] },
+    { id: 'aufgaben', party: true, titel: 'Aufgaben', text: 'Kleine Dinge zum Tun, manche mit Timer', bild: 'cat-aufgaben', ziel: ['runde', { typ: 'aufgaben' }] },
     { id: 'minispiele', titel: 'Minispiele', text: 'Acht ruhige Übungen für zwei', bild: 'cat-minispiele', ziel: ['minispiele'] },
     { id: 'stirnraten', titel: 'Stirnraten', text: 'Handy an die Stirn und raten, was draufsteht', bild: 'cat-stirnraten', ziel: ['stirnraten'] },
     { id: 'werbinich', titel: 'Wer bin ich?', text: 'Ja-Nein-Fragen ohne Zeitdruck', bild: 'cat-werbinich', ziel: ['werbinich'] },
@@ -439,7 +459,7 @@
     zeigeHinweis();
     seite('menu', {
       kopf: kopf({ zurueck, titel: modus.name, rechts: iconKnopf('info', 'Über Monna', () => gehe('ueber')) }),
-      inhalt: [headline(Game.name(0) + ' & ' + Game.name(1), 'Worauf habt ihr Lust?'),
+      inhalt: [headline(Game.alleNamen(), 'Worauf habt ihr Lust?'),
         h('div', { class: 'group' },
           h('span', { class: 'group__label' }, 'Wie nah darf es gehen?'),
           segment({
@@ -448,8 +468,8 @@
             onChange: wert => { Game.setIntensitaet(wert); zeigeHinweis(); },
           }),
           hinweis),
-        h('div', { class: 'tiles' }, KATEGORIEN.map(k => kachel({
-          id: k.id, titel: k.titel, text: k.text, bild: k.bild, onclick: () => gehe(k.ziel[0], k.ziel[1]),
+        h('div', { class: 'tiles' }, KATEGORIEN.filter(k => !Game.party() || k.party).map(k => kachel({
+          id: k.id, titel: k.titel, text: Game.party() && k.id === 'mix' ? 'Fragen und Aufgaben quer durch die Runde' : k.text, bild: k.bild, onclick: () => gehe(k.ziel[0], k.ziel[1]),
         }))),
         h('div', { class: 'footer-links' },
           knopf('Modus & Namen ändern', () => gehe('modus'), 'text small'),
@@ -562,7 +582,8 @@
   route('runde', params => {
     const typ = RUNDEN[params.typ] ? params.typ : 'mix';
     const def = RUNDEN[typ];
-    const laenge = Game.RUNDENLAENGE;
+    // Im Party-Modus kommt jede Person mindestens zweimal dran.
+    const laenge = Game.party() ? Math.max(Game.RUNDENLAENGE, Game.anzahl() * 2) : Game.RUNDENLAENGE;
     const folge = typ === 'mix' ? Game.mixFolge(laenge) : null;
     let index = 0;
 

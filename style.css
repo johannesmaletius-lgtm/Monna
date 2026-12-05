@@ -836,3 +836,8 @@ textarea.field__input { min-height: 5.5rem; resize: none; line-height: 1.4; }
   body { background-color: var(--color-surface); }
   .app { background: var(--color-bg) var(--bg-texture); min-height: 100vh; box-shadow: 0 0 0 1px var(--color-line); }
 }
+
+/* Party-Modus: Namensfeld mit Entfernen-Knopf */
+.field-row { display: flex; align-items: flex-end; gap: var(--space-2); }
+.field-row > .field { flex: 1; }
+.field-row > .icon-btn[hidden] { display: none; }
