@@ -628,7 +628,19 @@
     if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
     window.addEventListener('load', () => {
       // In eingebetteten Ansichten ist der Service Worker gesperrt: dann eben ohne Offline-Modus.
-      try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (_) { /* gesperrt */ }
+      try {
+        // Kommt eine neue Version an, einmal neu laden, damit sie sofort gilt.
+        const hatteVersion = !!navigator.serviceWorker.controller;
+        let neuGeladen = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hatteVersion || neuGeladen) return;
+          neuGeladen = true;
+          location.reload();
+        });
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+          .then(reg => reg.update())
+          .catch(() => {});
+      } catch (_) { /* gesperrt */ }
     });
   }
 

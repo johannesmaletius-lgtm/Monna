@@ -1,9 +1,9 @@
 /* Service Worker – macht Monna offline spielbar.
- * Strategie: Cache zuerst, im Hintergrund aktualisieren (stale-while-revalidate).
+ * Strategie: Netz zuerst, damit Updates sofort ankommen; ohne Netz aus dem Cache.
  * Bei jeder Änderung an Dateien die VERSION erhöhen, damit alte Caches gelöscht werden.
  * Neue Dateien (z. B. Grafiken) müssen in ASSETS stehen; tools/validate_data.py prüft das.
  */
-const VERSION = 'monna-v1.4.0';
+const VERSION = 'monna-v1.4.1';
 const ASSETS = [
   './',
   'index.html',
@@ -67,7 +67,8 @@ const ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(VERSION)
-      .then(cache => cache.addAll(ASSETS))
+      // cache: 'reload' umgeht den HTTP-Cache, sonst landen beim Update alte Dateien im neuen Cache.
+      .then(cache => cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -85,19 +86,16 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   if (new URL(req.url).origin !== self.location.origin) return;
 
-  const network = fetch(req).then(res => {
-    if (res && res.ok) {
-      const copy = res.clone();
-      caches.open(VERSION).then(cache => cache.put(req, copy));
-    }
-    return res;
-  });
-  event.waitUntil(network.then(() => {}, () => {}));
-
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(hit => {
-      if (hit) return hit;
-      return network.catch(() => (req.mode === 'navigate' ? caches.match('index.html') : Response.error()));
-    })
+    fetch(req, { cache: 'no-cache' })
+      .then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(VERSION).then(cache => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true })
+        .then(hit => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())))
   );
 });

@@ -144,8 +144,8 @@ Abruf überschreibt keine Übersetzungen.
 
 ## PWA und Offline
 
-`sw.js` legt beim Installieren alle Dateien aus `ASSETS` in den Cache und liefert sie
-danach zuerst aus dem Cache, während im Hintergrund aktualisiert wird. Bei jeder Änderung
+`sw.js` legt beim Installieren alle Dateien aus `ASSETS` in den Cache. Online kommt jede
+Datei frisch aus dem Netz (und landet im Cache), offline aus dem Cache. Bei jeder Änderung
 `VERSION` erhöhen; neue Dateien in `ASSETS` eintragen (`validate_data.py` meldet fehlende).
 Struktur von Manifest und Service Worker folgen dem Projekt `campingplatz`.
 
